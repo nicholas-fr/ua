@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>User-Agent QR Code</title>
-<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+<script src="qrcode.js"></script>
 <style>
   body {
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -19,20 +19,14 @@
     padding: 2rem;
     box-sizing: border-box;
   }
-  h1 {
-    font-size: 1.25rem;
-    font-weight: 600;
-    margin: 0 0 1.5rem;
-  }
+  h1 { font-size: 1.25rem; font-weight: 600; margin: 0 0 1.5rem; }
   #qrcode {
     background: #ffffff;
     padding: 1rem;
     border-radius: 0.5rem;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
   }
-  #qrcode canvas, #qrcode img {
-    display: block;
-  }
+  #qrcode svg { display: block; }
   p {
     max-width: 40rem;
     margin-top: 1.5rem;
@@ -40,9 +34,7 @@
     word-break: break-all;
     text-align: center;
   }
-  #error {
-    color: #dc2626;
-  }
+  #error { color: #dc2626; }
 </style>
 </head>
 <body>
@@ -57,27 +49,15 @@
       var errorEl = document.getElementById("error");
       var textEl = document.getElementById("user-agent");
       textEl.textContent = ua;
-      if (typeof QRCode === "undefined") {
+      try {
+        var qr = qrcode(0, "L");
+        qr.addData(ua);
+        qr.make();
+        target.innerHTML = qr.createSvgTag({ cellSize: 6, margin: 4, title: "QR code of the user-agent string" });
+      } catch (err) {
         errorEl.hidden = false;
-        errorEl.textContent = "QR code library failed to load. Check your network connection.";
-        return;
+        errorEl.textContent = "Could not generate QR code: " + err.message;
       }
-      QRCode.toCanvas(
-        ua,
-        {
-          width: 256,
-          margin: 1,
-          errorCorrectionLevel: "L"
-        },
-        function (err, canvas) {
-          if (err) {
-            errorEl.hidden = false;
-            errorEl.textContent = "Could not generate QR code: " + err.message;
-            return;
-          }
-          target.appendChild(canvas);
-        }
-      );
     })();
   </script>
 </body>
