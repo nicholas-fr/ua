@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>User-Agent QR Code</title>
+<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+<style>
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: #f4f4f5;
+    color: #18181b;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 2rem;
+    box-sizing: border-box;
+  }
+  h1 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin: 0 0 1.5rem;
+  }
+  #qrcode {
+    background: #ffffff;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+  }
+  #qrcode canvas, #qrcode img {
+    display: block;
+  }
+  p {
+    max-width: 40rem;
+    margin-top: 1.5rem;
+    font-size: 0.875rem;
+    word-break: break-all;
+    text-align: center;
+  }
+  #error {
+    color: #dc2626;
+  }
+</style>
+</head>
+<body>
+  <h1>Scan to see this page's User-Agent</h1>
+  <div id="qrcode" aria-label="QR code of the user-agent string"></div>
+  <p id="user-agent"></p>
+  <p id="error" hidden></p>
+  <script>
+    (function () {
+      var ua = navigator.userAgent;
+      var target = document.getElementById("qrcode");
+      var errorEl = document.getElementById("error");
+      var textEl = document.getElementById("user-agent");
+      textEl.textContent = ua;
+      if (typeof QRCode === "undefined") {
+        errorEl.hidden = false;
+        errorEl.textContent = "QR code library failed to load. Check your network connection.";
+        return;
+      }
+      QRCode.toCanvas(
+        ua,
+        {
+          width: 256,
+          margin: 1,
+          errorCorrectionLevel: "L"
+        },
+        function (err, canvas) {
+          if (err) {
+            errorEl.hidden = false;
+            errorEl.textContent = "Could not generate QR code: " + err.message;
+            return;
+          }
+          target.appendChild(canvas);
+        }
+      );
+    })();
+  </script>
+</body>
+</html>
