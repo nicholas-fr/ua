@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ServiceList version="1" 
+             xml:lang="en"
+             id="tag:tv.info,2026:servicelist"
+             xmlns="urn:dvb:metadata:servicediscovery:2025"
+             xmlns:dvbi-types="urn:dvb:metadata:servicediscovery-types:2023"
+             xmlns:mpeg7="urn:tva:mpeg7:2008"
+             xmlns:tva="urn:tva:metadata:2024"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="urn:dvb:metadata:servicediscovery:2025 dvbi_v7.0.xsd urn:tva:metadata:2024 tva_metadata_3-1.xsd urn:tva:mpeg7:2008 tva_mpeg7.xsd">
+	<Name>Device Info</Name>
+	<ProviderName>Nicholas Frame</ProviderName>
+	<LCNTableList>
+		<LCNTable>
+			<LCN channelNumber="1" serviceRef="tag:tv.info,2026:ua"/>
+		</LCNTable>
+	</LCNTableList>
+	<Service version="1">
+		<UniqueIdentifier>tag:tv.info,2026:ua</UniqueIdentifier>
+		<ServiceInstance priority="1">
+			<RelatedMaterial>
+				<HowRelated href="urn:dvb:metadata:cs:LinkedApplicationCS:2019:1.2"/>
+				<MediaLocator>
+					<tva:MediaUri contentType="application/xhtml+xml">https://nicholas-fr.github.io/ua/ua.html</tva:MediaUri>
+				</MediaLocator>
+			</RelatedMaterial>
+		</ServiceInstance>
+		<ServiceName>User-Agent</ServiceName>
+		<ProviderName>Nicholas Frame</ProviderName>
+	</Service>
+</ServiceList>
