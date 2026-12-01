@@ -9,7 +9,7 @@
              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
              xsi:schemaLocation="urn:dvb:metadata:servicediscovery:2025 dvbi_v7.0.xsd urn:tva:metadata:2024 tva_metadata_3-1.xsd urn:tva:mpeg7:2008 tva_mpeg7.xsd">
 	<Name>Device Info</Name>
-	<ProviderName>Nicholas Frame</ProviderName>
+	<ProviderName></ProviderName>
 	<LCNTableList>
 		<LCNTable>
 			<LCN channelNumber="1" serviceRef="tag:tv.info,2026:ua"/>
@@ -26,6 +26,6 @@
 			</RelatedMaterial>
 		</ServiceInstance>
 		<ServiceName>User-Agent</ServiceName>
-		<ProviderName>Nicholas Frame</ProviderName>
+		<ProviderName></ProviderName>
 	</Service>
 </ServiceList>
